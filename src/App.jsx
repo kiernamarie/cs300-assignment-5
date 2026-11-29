@@ -107,6 +107,9 @@ function Search() {
   const [params, setParams] = useSearchParams();
   const query = params.get("q") || "";
   const { books, loading, error, retry } = useBooks("search");
+  useEffect(() => {
+  document.title = "Search Books | Book Catalog";
+}, []);
 
   const results = books.filter(book =>
     `${book.title || ""} ${book.creator || ""} ${book.category || ""}`
