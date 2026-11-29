@@ -22,4 +22,5 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      - run: sleep 30
       - uses: actions/deploy-pages@v5
