@@ -84,7 +84,9 @@ function BookList({ books }) {
 
 function Books() {
   const { books, loading, error, retry } = useBooks("browse");
-
+useEffect(() => {
+  document.title = "Browse Books | Book Catalog";
+}, []);
   return (
     <>
       <h1>Browse Books</h1>
@@ -155,7 +157,11 @@ function BookDetails() {
   const { books, loading, error, retry } = useBooks(id);
 
   const book = books.find(item => item.id === id);
-
+useEffect(() => {
+  document.title = book
+    ? `${book.title} | Book Catalog`
+    : "Book Details | Book Catalog";
+}, [book]);
   if (loading) {
     return <p role="status">Loading book details...</p>;
   }
